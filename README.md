@@ -2,9 +2,9 @@
 
 零第三方依赖的轻量聊天室：只用 Python 标准库，一条 `python server.py` 就把服务跑起来，消息、图片、文件都存在本地。前端是单页 HTML，没有构建步骤，改完刷新即可。
 
-![登录页](docs/login.png)
+![登录页：填名称和进房密码，右侧是管理端上传的共享图集](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/login.png)
 
-![聊天室](docs/room.png)
+![聊天室：左侧共享文件与字母索引，右侧消息流和输入区](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/room.png)
 
 ## 特性
 
@@ -20,7 +20,7 @@
 
 手机端：
 
-<img src="docs/mobile.png" width="300" alt="手机布局">
+<img src="https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/mobile.png" width="320" alt="手机布局：文件区在上，消息区和输入区在下">
 
 ## 快速开始
 
