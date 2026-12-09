@@ -1,0 +1,5 @@
+# 统一用 LF，避免 shell 脚本在 macOS/Linux 上因 CRLF 报错
+* text=auto eol=lf
+*.bat text eol=crlf
+*.png binary
+*.webp binary

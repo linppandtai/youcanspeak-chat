@@ -1,0 +1,11 @@
+chat.db
+chat.db-*
+files_store/
+login_store/
+vendor/
+.admin-password
+.session-secret
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
