@@ -2,9 +2,11 @@
 
 零第三方依赖的轻量聊天室：只用 Python 标准库，一条 `python server.py` 就把服务跑起来，消息、图片、文件都存在本地。前端是单页 HTML，没有构建步骤，改完刷新即可。
 
-![登录页：填名称和进房密码，右侧是管理端上传的共享图集](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/login.png)
+![登录页：左边站内公告，中间名称与进房密码，右边共享图集](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/login.png)
 
-![聊天室：左侧共享文件与字母索引，右侧消息流和输入区](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/room.png)
+![聊天室：左侧共享文件带字母索引，右侧消息流与输入区](https://raw.githubusercontent.com/linppandtai/youcanspeak-chat/main/docs/room.png)
+
+> 截图是跑起来之后的实际界面，房间里的文件、消息是示例数据。左侧公告和右侧图集在 `/admin` 里填，AI 助手要配置 `YCS_AI_ENDPOINT` / `YCS_AI_KEY` 后才会出现入口（见下文）。
 
 ## 特性
 
