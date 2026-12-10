@@ -1,4 +1,4 @@
-# YouCanSpeak · 一个进程就能跑的聊天室
+# YouCanSpeak · 一个轻量的聊天室
 
 零第三方依赖的轻量聊天室：只用 Python 标准库，一条 `python server.py` 就把服务跑起来，消息、图片、文件都存在本地。前端是单页 HTML，没有构建步骤，改完刷新即可。
 
