@@ -1439,17 +1439,35 @@ textarea { resize: none; min-height: 50px; max-height: 140px; line-height: 1.55;
     return aiState.client;
   }
 
+  // 固定用免费模型 hy4flash-free（混元 4 Flash，平台倍率 x0.00），不走 auto 以免浮动扣积分。
+  // 兜底顺序：指定 id → 任何 x0.00 的免费模型 → 列表里第一个可用模型。
+  var AI_MODEL_ID = "hy4flash-free";
+
+  function aiModelUsable(m) {
+    return !!m && m.disabled !== true && m.enabled !== false;
+  }
+
   function aiPickModel() {
     if (aiState.model) return Promise.resolve(aiState.model);
     return aiClient().llm.models.list().then(function (list) {
       var items = list || [];
-      for (var i = 0; i < items.length; i++) {
-        if (items[i] && items[i].disabled !== true) {
-          aiState.model = items[i];
-          return items[i];
+      var picked = null;
+      var i;
+      for (i = 0; i < items.length; i++) {
+        if (items[i] && items[i].id === AI_MODEL_ID && aiModelUsable(items[i])) { picked = items[i]; break; }
+      }
+      if (!picked) {
+        for (i = 0; i < items.length; i++) {
+          if (aiModelUsable(items[i]) && String(items[i].credits || "").indexOf("x0.00") === 0) { picked = items[i]; break; }
         }
       }
-      return null;
+      if (!picked) {
+        for (i = 0; i < items.length; i++) {
+          if (aiModelUsable(items[i])) { picked = items[i]; break; }
+        }
+      }
+      aiState.model = picked;
+      return picked;
     });
   }
 
